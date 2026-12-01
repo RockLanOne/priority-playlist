@@ -264,54 +264,50 @@ gtag('config', 'G-KCGVT2RTK5');
 <script>
 (function(){
   var NP_URL = "https://public.radio.co/stations/sb1dbca814/status";
+  var HISTORY_URL = "https://public.radio.co/stations/sb1dbca814/history";
   var coverEl = document.getElementById('pp-cover');
   var titleEl = document.getElementById('pp-title');
   var artistEl = document.getElementById('pp-artist');
   var recentEl = document.getElementById('pp-recent');
   var FALLBACK = "radio-artwork.jpg";
-  var currentKey = null;
-  var history = [];
-  try { history = JSON.parse(localStorage.getItem('pp_recent') || '[]'); } catch(e) { history = []; }
-  if (!Array.isArray(history)) history = [];
-  function norm(s){ return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
-  function fmtTime(iso){ if (!iso) return ""; var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
   function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function renderHistory(){
+  function fmtTime(iso){ if (!iso) return ""; var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
+  function splitTitle(full){
+    var title = full || "", artist = "";
+    if (title.indexOf(" - ") > 0) { var parts = title.split(" - "); artist = parts.shift(); title = parts.join(" - "); }
+    return { title: title, artist: artist };
+  }
+  function renderHistory(tracks){
     if (!recentEl) return;
-    if (!history.length) { recentEl.innerHTML = '<p class="rempty">The last songs on the station will appear here as they play.</p>'; return; }
+    if (!tracks.length) { recentEl.innerHTML = '<p class="rempty">The last songs on the station will appear here as they play.</p>'; return; }
     var html = "";
-    history.slice(0, 20).forEach(function(h){
-      html += '<div class="rrow"><img src="' + (h.cover || FALLBACK) + '" alt="">'
-        + '<div><div class="rt">' + esc(h.title) + '</div><div class="ra">' + esc(h.artist) + '</div></div>'
-        + '<div class="rtime">' + esc(h.time || "") + '</div></div>';
+    tracks.slice(0, 10).forEach(function(t){
+      var st = splitTitle(t.title);
+      html += '<div class="rrow"><img src="' + esc(t.artwork_url || FALLBACK) + '" alt="">'
+        + '<div><div class="rt">' + esc(st.title) + '</div><div class="ra">' + esc(st.artist) + '</div></div>'
+        + '<div class="rtime">' + esc(fmtTime(t.start_time)) + '</div></div>';
     });
     recentEl.innerHTML = html;
   }
-  function saveHistory(){ try { localStorage.setItem('pp_recent', JSON.stringify(history.slice(0, 20))); } catch(e) {} }
   function poll(){
     fetch(NP_URL, {cache: "no-store"})
       .then(function(r){ return r.json(); })
       .then(function(data){
         var ct = data && data.current_track;
         if (!ct || !ct.title) return;
-        var key = norm(ct.title) + "|" + norm(ct.artist || "");
-        if (Array.isArray(data.history) && data.history.length) {
-          history = data.history.slice(0, 20).map(function(h){
-            return { title: h.title || "", artist: h.artist || "", cover: h.artwork_url || FALLBACK, time: fmtTime(h.started_at || h.start_time || h.time || h.created_at || "") };
-          });
-          saveHistory(); renderHistory();
-        } else if (key !== currentKey && currentKey !== null && titleEl) {
-          history.unshift({ title: titleEl.textContent, artist: artistEl.textContent, cover: coverEl.getAttribute('src'), time: fmtTime(new Date().toISOString()) });
-          history = history.slice(0, 20); saveHistory(); renderHistory();
-        }
-        currentKey = key;
-        if (titleEl) titleEl.textContent = ct.title;
-        if (artistEl) artistEl.textContent = ct.artist || "";
-        if (coverEl) coverEl.setAttribute('src', ct.artwork_url || FALLBACK);
+        var st = splitTitle(ct.title);
+        if (titleEl) titleEl.textContent = st.title;
+        if (artistEl) artistEl.textContent = ct.artist || st.artist;
+        if (coverEl) coverEl.setAttribute('src', ct.artwork_url_large || ct.artwork_url || FALLBACK);
+      })
+      .catch(function(){});
+    fetch(HISTORY_URL, {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if (data && Array.isArray(data.tracks)) renderHistory(data.tracks);
       })
       .catch(function(){});
   }
-  renderHistory();
   poll();
   setInterval(poll, 20000);
 })();
