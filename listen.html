@@ -72,6 +72,22 @@
   .playbtn:hover{background:var(--accent)}
   .playerstatus{color:var(--muted);font-size:.95rem;min-height:1.5em}
   .playerbox audio{display:none}
+  .npwrap{display:flex;gap:18px;align-items:center;text-align:left;max-width:520px;margin:20px auto 2px}
+  .npcover{width:112px;height:112px;border-radius:10px;border:1px solid var(--border);object-fit:cover;background:var(--surface2);flex:none}
+  .npmeta{min-width:0}
+  .nplabel{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-bottom:6px}
+  .nptitle{font-size:1.25rem;font-weight:700;line-height:1.25}
+  .npartist{color:var(--muted);margin-top:2px}
+  .recent{max-width:640px;margin:22px auto 0;text-align:left}
+  .recent h3{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;text-align:center}
+  .rrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+  .rrow img{width:44px;height:44px;border-radius:6px;object-fit:cover;border:1px solid var(--border);flex:none}
+  .rrow .rt{font-weight:600;line-height:1.25}
+  .rrow .ra{color:var(--muted);font-size:.9rem}
+  .rrow .rtime{margin-left:auto;color:var(--muted);font-size:.82rem;white-space:nowrap}
+  .rempty{color:var(--muted);font-size:.92rem;text-align:center;padding:8px 0}
+  @media(max-width:560px){.npwrap{flex-direction:column;text-align:center}.npmeta{text-align:center}}
+
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.grid{grid-template-columns:1fr}}
@@ -108,7 +124,7 @@ gtag('config', 'G-KCGVT2RTK5');
 <body>
 <nav><div class="wrap">
   <a class="brand" href="index.html">Priority <span>Playlist</span></a>
-  <div class="navlinks"><a href="index.html">Home</a><a href="listen.html" class="active">Listen</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  <div class="navlinks"><a href="index.html">Home</a><a href="listen.html" class="active">Listen</a><a href="soundstage.html">SoundStage</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -117,9 +133,22 @@ gtag('config', 'G-KCGVT2RTK5');
   <p class="lede">Priority Playlist streams around the clock. Press play and you are on the station.</p>
   <div class="playerbox">
         <span class="livebadge">Live</span>
+        <div class="npwrap">
+        <img class="npcover" id="pp-cover" src="logo.png" alt="Cover art for the song now playing on Priority Playlist">
+        <div class="npmeta">
+          <p class="nplabel">Now Playing</p>
+          <p class="nptitle" id="pp-title">Priority Playlist Live</p>
+          <p class="npartist" id="pp-artist">On air now, around the clock</p>
+        </div>
+      </div>
+      
         <button class="playbtn" id="pp-play" aria-label="Play Priority Playlist live stream">&#9654;</button>
         <p class="playerstatus" id="pp-status">Press play to listen live</p>
         <audio id="pp-audio" preload="none"></audio>
+      <div class="recent" id="pp-recent-box">
+        <h3>Recently Played</h3>
+        <div id="pp-recent"><p class="rempty">The last songs on the station will appear here as they play.</p></div>
+      </div>
       </div>
 </div></header>
 
@@ -181,5 +210,81 @@ gtag('config', 'G-KCGVT2RTK5');
     <p>&copy; 2026 RockLan One Marketing Agency. All rights reserved.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var NP_URL = "https://beyoudwaves.com/api/beyoundwaves/stations/b0529348-8307-42dc-94f4-0218be571468/runtime";
+  var COVERS = {
+    "a week in paris": "covers/a-week-in-paris.jpg",
+    "every night (feat. don toliver)": "covers/every-night.jpg",
+    "pop it": "covers/pop-it.jpg"
+  };
+  var coverEl = document.getElementById('pp-cover');
+  var titleEl = document.getElementById('pp-title');
+  var artistEl = document.getElementById('pp-artist');
+  var recentEl = document.getElementById('pp-recent');
+  var currentKey = null;
+  var history = [];
+  try { history = JSON.parse(localStorage.getItem('pp_recent') || '[]'); } catch(e) { history = []; }
+  if (!Array.isArray(history)) history = [];
+  function norm(s){ return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function coverFor(title){ return COVERS[norm(title)] || "logo.png"; }
+  function fmtTime(iso){
+    try {
+      var d = new Date(iso);
+      return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+    } catch(e) { return ""; }
+  }
+  function esc(s){
+    return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function renderHistory(){
+    if (!recentEl) return;
+    if (!history.length) {
+      recentEl.innerHTML = '<p class="rempty">The last songs on the station will appear here as they play.</p>';
+      return;
+    }
+    var html = "";
+    history.slice(0, 20).forEach(function(h){
+      html += '<div class="rrow"><img src="' + h.cover + '" alt="">'
+        + '<div><div class="rt">' + esc(h.title) + '</div><div class="ra">' + esc(h.artist) + '</div></div>'
+        + '<div class="rtime">' + esc(h.time) + '</div></div>';
+    });
+    recentEl.innerHTML = html;
+  }
+  function saveHistory(){
+    try { localStorage.setItem('pp_recent', JSON.stringify(history.slice(0, 20))); } catch(e) {}
+  }
+  function poll(){
+    fetch(NP_URL, {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var np = data && data.runtime && data.runtime.nowPlaying;
+        if (!np || !np.title) return;
+        var key = (np.mediaId || "") + "|" + norm(np.title);
+        if (key === currentKey) return;
+        if (currentKey !== null && titleEl) {
+          history.unshift({
+            title: titleEl.textContent,
+            artist: artistEl.textContent,
+            cover: coverEl.getAttribute('src'),
+            time: fmtTime(np.capturedAt)
+          });
+          history = history.slice(0, 20);
+          saveHistory();
+          renderHistory();
+        }
+        currentKey = key;
+        if (titleEl) titleEl.textContent = np.title;
+        if (artistEl) artistEl.textContent = np.artist || "";
+        if (coverEl) coverEl.setAttribute('src', coverFor(np.title));
+      })
+      .catch(function(){});
+  }
+  renderHistory();
+  poll();
+  setInterval(poll, 20000);
+})();
+</script>
 </body>
 </html>
