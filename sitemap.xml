@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rocklanone.github.io/priority-playlist/</loc>
+    <loc>https://priorityplaylist.com/</loc>
   </url>
   <url>
-    <loc>https://rocklanone.github.io/priority-playlist/soundstage.html</loc>
+    <loc>https://priorityplaylist.com/soundstage.html</loc>
   </url>
   <url>
-    <loc>https://rocklanone.github.io/priority-playlist/radio.html</loc>
+    <loc>https://priorityplaylist.com/radio.html</loc>
   </url>
   <url>
-    <loc>https://rocklanone.github.io/priority-playlist/about.html</loc>
+    <loc>https://priorityplaylist.com/about.html</loc>
   </url>
   <url>
-    <loc>https://rocklanone.github.io/priority-playlist/contact.html</loc>
+    <loc>https://priorityplaylist.com/contact.html</loc>
   </url>
   <url>
-    <loc>https://rocklanone.github.io/priority-playlist/submit.html</loc>
+    <loc>https://priorityplaylist.com/submit.html</loc>
   </url>
-  <url><loc>https://rocklanone.github.io/priority-playlist/artists.html</loc></url>
-  <url><loc>https://rocklanone.github.io/priority-playlist/register.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/artists.html</loc></url>
+  <url><loc>https://priorityplaylist.com/register.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>

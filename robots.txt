@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rocklanone.github.io/priority-playlist/sitemap.xml
+Sitemap: https://priorityplaylist.com/sitemap.xml
