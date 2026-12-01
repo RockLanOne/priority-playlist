@@ -19,4 +19,5 @@
     <loc>https://rocklanone.github.io/priority-playlist/submit.html</loc>
   </url>
   <url><loc>https://rocklanone.github.io/priority-playlist/artists.html</loc></url>
+  <url><loc>https://rocklanone.github.io/priority-playlist/register.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>
