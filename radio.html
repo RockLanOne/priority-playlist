@@ -33,7 +33,7 @@
     "url": "https://www.rocklanone.com/"
   },
   "sameAs": [
-    "https://beyoudwaves.com/stations/priorityplaylist",
+    "https://rl1radio.com",
     "https://www.rocklanone.com"
   ]
 }
@@ -79,6 +79,15 @@
   @media(max-width:860px){.grid.two{grid-template-columns:1fr}}
   .logoband{background:#000;border:1px solid var(--border);border-radius:12px;padding:18px 22px;max-width:820px;margin:0 auto 26px}
   .logoband img{width:100%;height:auto;display:block}
+  .navcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+  .nbtn.solid{background:var(--accent);color:#fff}
+  .nbtn.line{border:1px solid var(--accent);color:var(--accent2)}
+  .herobtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .pbrand{font-size:1.3rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .ppowered{color:var(--muted);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+  .flyerimg{width:100%;height:auto;border-radius:8px;margin-bottom:12px;display:block}
+
   .artband{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:12px;margin:0 auto 26px}
 
   .section-lede{max-width:none}
@@ -145,7 +154,7 @@ gtag('config', 'G-KCGVT2RTK5');
 <body>
 <nav><div class="wrap">
   <a class="brand" href="index.html">Priority <span>Playlist</span></a>
-  <div class="navlinks"><a href="index.html">Home</a><a href="soundstage.html">SoundStage</a><a href="radio.html" class="active">Radio</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  <div class="navlinks"><a href="index.html">Home</a><a href="soundstage.html">Soundstage</a><a href="radio.html" class="active">Radio</a><a href="artists.html">Artists</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="navcta"><a class="nbtn solid" href="radio.html">Listen Live</a><a class="nbtn line" href="https://www.rocklanone.com/priorityplaylistdazesummit">Register To Perform</a></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -155,12 +164,13 @@ gtag('config', 'G-KCGVT2RTK5');
   <img class="artband" src="radio-artwork.jpg" alt="RockLan One Priority Playlist radio artwork">
   <div class="playerbox">
         <span class="livebadge">Live</span>
+        <p class="pbrand" style="margin-top:16px">Priority Playlist Radio</p><p class="ppowered">Powered by RL1 Radio</p>
         <div class="npwrap">
-        <img class="npcover" id="pp-cover" src="logo.png" alt="Cover art for the song now playing on Priority Playlist">
+        <img class="npcover" id="pp-cover" src="radio-artwork.jpg" alt="Cover art for the song now playing on Priority Playlist">
         <div class="npmeta">
           <p class="nplabel">Now Playing</p>
-          <p class="nptitle" id="pp-title">Priority Playlist Live</p>
-          <p class="npartist" id="pp-artist">On air now, around the clock</p>
+          <p class="nptitle" id="pp-title">Priority Playlist Radio</p>
+          <p class="npartist" id="pp-artist">Powered by RL1 Radio</p>
         </div>
       </div>
       
@@ -178,24 +188,25 @@ gtag('config', 'G-KCGVT2RTK5');
   <h2>Ways To <span class="accent">Listen</span></h2>
   <div class="grid">
     <div class="card"><h3>Right Here</h3><p>The player on this page connects straight to the live Priority Playlist stream, MP3 at 128 kbps.</p></div>
-    <div class="card"><h3>On BeyoundWaves</h3><p>The station also lives on the BeyoundWaves platform, listed in its worldwide station directory.</p><a class="btn ghost" href="https://beyoudwaves.com/stations/priorityplaylist">Open The Station Page</a></div>
-    <div class="card"><h3>Direct Stream</h3><p>Use the direct stream address in your favorite player app: beyoudwaves.com/streams/b0529348-8307-42dc-94f4-0218be571468</p></div>
+    <div class="card"><h3>On RL1Radio.com</h3><p>The broadcast source itself. RL1 Radio carries the full schedule, the Now Playing board and the station app links.</p><a class="btn ghost" href="https://rl1radio.com">Open RL1Radio.com</a></div>
+    <div class="card"><h3>Direct Stream</h3><p>Use the direct stream address in your favorite player app: s2.radio.co/sb1dbca814/listen</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>Current <span class="accent">Rotation</span></h2>
-  <p class="section-lede">What AutoDJ is spinning between live moments.</p>
-  
-      <div class="grid">
-        <div class="card"><p class="trackno">In Rotation</p><h3>A Week In Paris</h3><p>2 Chainz</p></div>
-        <div class="card"><p class="trackno">In Rotation</p><h3>Every Night (feat. Don Toliver)</h3><p>Offset, Don Toliver</p></div>
-        <div class="card"><p class="trackno">In Rotation</p><h3>pop it</h3><p>Gunna</p></div>
-      </div>
+  <h2>Programming</h2>
+  <p class="section-lede">Priority Playlist Radio carries the RL1 Radio broadcast around the clock: programmed shows, tracked rotation and the sound of the RockLan One ecosystem, including The RnB Experience. The full show schedule lives on RL1Radio.com, and the player above always carries the live broadcast as it airs.</p>
+  <a class="btn ghost" href="https://rl1radio.com/schedule.html">See The Full Schedule</a>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Featured <span class="accent">Artists</span></h2>
+  <p class="section-lede">The Artists page spotlights the performers moving through Priority Playlist, on stage at the SoundStage and on air across the platform, with their music, interviews and performances.</p>
+  <a class="btn" href="artists.html">Meet The Artists</a>
 </div></section>
 <script>
 (function(){
-  var streamUrl = "https://beyoudwaves.com/streams/b0529348-8307-42dc-94f4-0218be571468";
+  var streamUrl = "https://s2.radio.co/sb1dbca814/listen";
   var audio = document.getElementById('pp-audio');
   var btn = document.getElementById('pp-play');
   var status = document.getElementById('pp-status');
@@ -203,7 +214,7 @@ gtag('config', 'G-KCGVT2RTK5');
   function setUi(){
     btn.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
     btn.setAttribute('aria-label', playing ? 'Stop Priority Playlist live stream' : 'Play Priority Playlist live stream');
-    status.textContent = playing ? 'Live now: Priority Playlist on air' : 'Press play to listen live';
+    status.textContent = playing ? 'Live now: Priority Playlist Radio, powered by RL1 Radio' : 'Press play to listen live';
   }
   btn.addEventListener('click', function(){
     if(!playing){
@@ -226,7 +237,7 @@ gtag('config', 'G-KCGVT2RTK5');
 
 <section><div class="wrap prose">
   <h2>About The <span class="accent">Sound</span></h2>
-  <p>Priority Playlist plays <strong>independent Hip-Hop and R&amp;B</strong> with an ear for what is next. The AutoDJ rotation runs around the clock, so the station sounds alive at any hour, and the playlist grows as new records are added to the library.</p>
+  <p>Priority Playlist plays <strong>independent Hip-Hop and R&amp;B</strong> with an ear for what is next. The broadcast runs around the clock, powered by the RL1 Radio stream, so the channel sounds alive at any hour.</p>
   <p>The station is the radio home of the <strong>Priority Playlist SoundStage</strong>, the RockLan One live showcase in Atlanta. The records and the stage feed each other: artists come through the SoundStage, and the station keeps the music moving between shows.</p>
   <a class="btn ghost" href="soundstage.html">About The SoundStage</a>
 </div></section>
@@ -241,78 +252,58 @@ gtag('config', 'G-KCGVT2RTK5');
   <div class="wrap">
     <p class="tagline">The Foundation Of The New Industry</p>
     <p>Priority Playlist is a RockLan One station. Visit <a href="https://www.rocklanone.com">www.RockLanOne.com</a> for services, events and registrations.</p>
-    <p>Listen on <a href="https://beyoudwaves.com/stations/priorityplaylist">BeyoundWaves</a> &middot; Contact: <a href="mailto:info@rocklanone.com">info@rocklanone.com</a></p>
+    <p>Listen on <a href="https://rl1radio.com">RL1Radio.com</a> &middot; Contact: <a href="mailto:info@rocklanone.com">info@rocklanone.com</a></p>
     <p>&copy; 2026 RockLan One Marketing Agency. All rights reserved.</p>
   </div>
 </footer>
 
 <script>
 (function(){
-  var NP_URL = "https://beyoudwaves.com/api/beyoundwaves/stations/b0529348-8307-42dc-94f4-0218be571468/runtime";
-  var COVERS = {
-    "a week in paris": "covers/a-week-in-paris.jpg",
-    "every night (feat. don toliver)": "covers/every-night.jpg",
-    "pop it": "covers/pop-it.jpg"
-  };
+  var NP_URL = "https://public.radio.co/stations/sb1dbca814/status";
   var coverEl = document.getElementById('pp-cover');
   var titleEl = document.getElementById('pp-title');
   var artistEl = document.getElementById('pp-artist');
   var recentEl = document.getElementById('pp-recent');
+  var FALLBACK = "radio-artwork.jpg";
   var currentKey = null;
   var history = [];
   try { history = JSON.parse(localStorage.getItem('pp_recent') || '[]'); } catch(e) { history = []; }
   if (!Array.isArray(history)) history = [];
   function norm(s){ return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
-  function coverFor(title){ return COVERS[norm(title)] || "logo.png"; }
-  function fmtTime(iso){
-    try {
-      var d = new Date(iso);
-      return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
-    } catch(e) { return ""; }
-  }
-  function esc(s){
-    return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
+  function fmtTime(iso){ try { return new Date(iso).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); } catch(e) { return ""; } }
+  function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function renderHistory(){
     if (!recentEl) return;
-    if (!history.length) {
-      recentEl.innerHTML = '<p class="rempty">The last songs on the station will appear here as they play.</p>';
-      return;
-    }
+    if (!history.length) { recentEl.innerHTML = '<p class="rempty">The last songs on the station will appear here as they play.</p>'; return; }
     var html = "";
     history.slice(0, 20).forEach(function(h){
-      html += '<div class="rrow"><img src="' + h.cover + '" alt="">'
+      html += '<div class="rrow"><img src="' + (h.cover || FALLBACK) + '" alt="">'
         + '<div><div class="rt">' + esc(h.title) + '</div><div class="ra">' + esc(h.artist) + '</div></div>'
-        + '<div class="rtime">' + esc(h.time) + '</div></div>';
+        + '<div class="rtime">' + esc(h.time || "") + '</div></div>';
     });
     recentEl.innerHTML = html;
   }
-  function saveHistory(){
-    try { localStorage.setItem('pp_recent', JSON.stringify(history.slice(0, 20))); } catch(e) {}
-  }
+  function saveHistory(){ try { localStorage.setItem('pp_recent', JSON.stringify(history.slice(0, 20))); } catch(e) {} }
   function poll(){
     fetch(NP_URL, {cache: "no-store"})
       .then(function(r){ return r.json(); })
       .then(function(data){
-        var np = data && data.runtime && data.runtime.nowPlaying;
-        if (!np || !np.title) return;
-        var key = (np.mediaId || "") + "|" + norm(np.title);
-        if (key === currentKey) return;
-        if (currentKey !== null && titleEl) {
-          history.unshift({
-            title: titleEl.textContent,
-            artist: artistEl.textContent,
-            cover: coverEl.getAttribute('src'),
-            time: fmtTime(np.capturedAt)
+        var ct = data && data.current_track;
+        if (!ct || !ct.title) return;
+        var key = norm(ct.title) + "|" + norm(ct.artist || "");
+        if (Array.isArray(data.history) && data.history.length) {
+          history = data.history.slice(0, 20).map(function(h){
+            return { title: h.title || "", artist: h.artist || "", cover: h.artwork_url || FALLBACK, time: fmtTime(h.started_at || "") };
           });
-          history = history.slice(0, 20);
-          saveHistory();
-          renderHistory();
+          saveHistory(); renderHistory();
+        } else if (key !== currentKey && currentKey !== null && titleEl) {
+          history.unshift({ title: titleEl.textContent, artist: artistEl.textContent, cover: coverEl.getAttribute('src'), time: fmtTime(new Date().toISOString()) });
+          history = history.slice(0, 20); saveHistory(); renderHistory();
         }
         currentKey = key;
-        if (titleEl) titleEl.textContent = np.title;
-        if (artistEl) artistEl.textContent = np.artist || "";
-        if (coverEl) coverEl.setAttribute('src', coverFor(np.title));
+        if (titleEl) titleEl.textContent = ct.title;
+        if (artistEl) artistEl.textContent = ct.artist || "";
+        if (coverEl) coverEl.setAttribute('src', ct.artwork_url || FALLBACK);
       })
       .catch(function(){});
   }
