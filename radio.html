@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radio | Priority Playlist | Now Playing Live, Rotation and Submissions</title>
-<meta name="description" content="Priority Playlist Radio: listen live with the song cover on screen, see the current rotation, and submit your music for radio rotation on the RockLan One station broadcasting from Atlanta, Georgia.">
+<meta name="description" content="Priority Playlist Radio: listen live with the song cover on screen, see the current rotation, and submit your music for radio rotation on the RockLan One station.">
 <link rel="canonical" href="https://rocklanone.github.io/priority-playlist/radio.html">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Priority Playlist">
 <meta property="og:title" content="Radio | Priority Playlist | Now Playing Live">
-<meta property="og:description" content="Priority Playlist Radio: listen live with the song cover on screen, see the current rotation, and submit your music for radio rotation on the RockLan One station broadcasting from Atlanta, Georgia.">
+<meta property="og:description" content="Priority Playlist Radio: listen live with the song cover on screen, see the current rotation, and submit your music for radio rotation on the RockLan One station.">
 <meta property="og:url" content="https://rocklanone.github.io/priority-playlist/radio.html">
 <meta property="og:image" content="https://rocklanone.github.io/priority-playlist/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Radio | Priority Playlist | Now Playing Live">
-<meta name="twitter:description" content="Priority Playlist Radio: listen live with the song cover on screen, see the current rotation, and submit your music for radio rotation on the RockLan One station broadcasting from Atlanta, Georgia.">
+<meta name="twitter:description" content="Priority Playlist Radio: listen live with the song cover on screen, see the current rotation, and submit your music for radio rotation on the RockLan One station.">
 <meta name="twitter:image" content="https://rocklanone.github.io/priority-playlist/og-image.jpg">
 <script type="application/ld+json">
 {
@@ -24,7 +24,7 @@
   "name": "Priority Playlist",
   "url": "https://rocklanone.github.io/priority-playlist/",
   "slogan": "The Foundation Of The New Industry",
-  "description": "Priority Playlist from RockLan One. Independent Hip-Hop and R&B, new music discovery and artist showcases, broadcasting from Atlanta, Georgia.",
+  "description": "Priority Playlist from RockLan One. Independent Hip-Hop and R&B, new music discovery and artist showcases.",
   "broadcastDisplayName": "Priority Playlist",
   "areaServed": "Worldwide",
   "parentOrganization": {
@@ -163,7 +163,7 @@ gtag('config', 'G-KCGVT2RTK5');
   <img class="pagebanner" src="banner-radio.jpg" alt="Priority Playlist Radio banner: Powered by RL1 Radio">
   <p class="kicker">Priority Playlist Radio</p>
   <h1>Priority Playlist <span style="color:var(--accent)">Radio</span></h1>
-  <p class="lede">The station, live. Press play on the Now Playing card and you are listening to Priority Playlist Radio, broadcasting around the clock from Atlanta, Georgia.</p>
+  <p class="lede">The station, live. Press play on the Now Playing card and you are listening to Priority Playlist Radio, broadcasting around the clock.</p>
   <div class="playerbox">
         <span class="livebadge">Live</span>
         <p class="pbrand" style="margin-top:16px">Priority Playlist Radio</p><p class="ppowered">Powered by RL1 Radio</p>
@@ -181,7 +181,7 @@ gtag('config', 'G-KCGVT2RTK5');
         <audio id="pp-audio" preload="none"></audio>
       <div class="recent" id="pp-recent-box">
         <h3>Recently Played</h3>
-        <div id="pp-recent"><script src="https://embed.radio.co/embed/sb1dbca814/history.js?l=10"></script></div>
+        <div id="pp-recent"><p class="rempty">The last songs on the station will appear here as they play.</p></div>
       </div>
       </div>
 </div></header>
@@ -256,25 +256,47 @@ gtag('config', 'G-KCGVT2RTK5');
 <script>
 (function(){
   var NP_URL = "https://public.radio.co/stations/sb1dbca814/status";
+  var HISTORY_URL = "https://public.radio.co/stations/sb1dbca814/history";
   var coverEl = document.getElementById('pp-cover');
   var titleEl = document.getElementById('pp-title');
   var artistEl = document.getElementById('pp-artist');
+  var recentEl = document.getElementById('pp-recent');
   var FALLBACK = "radio-artwork.jpg";
+  function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fmtTime(iso){ if (!iso) return ""; var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
+  function splitTitle(full){
+    var title = full || "", artist = "";
+    if (title.indexOf(" - ") > 0) { var parts = title.split(" - "); artist = parts.shift(); title = parts.join(" - "); }
+    return { title: title, artist: artist };
+  }
+  function renderHistory(tracks){
+    if (!recentEl) return;
+    if (!tracks.length) { recentEl.innerHTML = '<p class="rempty">The last songs on the station will appear here as they play.</p>'; return; }
+    var html = "";
+    tracks.slice(0, 10).forEach(function(t){
+      var st = splitTitle(t.title);
+      html += '<div class="rrow"><img src="' + esc(t.artwork_url || FALLBACK) + '" alt="">'
+        + '<div><div class="rt">' + esc(st.title) + '</div><div class="ra">' + esc(st.artist) + '</div></div>'
+        + '<div class="rtime">' + esc(fmtTime(t.start_time)) + '</div></div>';
+    });
+    recentEl.innerHTML = html;
+  }
   function poll(){
     fetch(NP_URL, {cache: "no-store"})
       .then(function(r){ return r.json(); })
       .then(function(data){
         var ct = data && data.current_track;
         if (!ct || !ct.title) return;
-        var title = ct.title, artist = ct.artist || "";
-        if (!artist && title.indexOf(" - ") > 0) {
-          var parts = title.split(" - ");
-          artist = parts.shift();
-          title = parts.join(" - ");
-        }
-        if (titleEl) titleEl.textContent = title;
-        if (artistEl) artistEl.textContent = artist;
+        var st = splitTitle(ct.title);
+        if (titleEl) titleEl.textContent = st.title;
+        if (artistEl) artistEl.textContent = ct.artist || st.artist;
         if (coverEl) coverEl.setAttribute('src', ct.artwork_url_large || ct.artwork_url || FALLBACK);
+      })
+      .catch(function(){});
+    fetch(HISTORY_URL, {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if (data && Array.isArray(data.tracks)) renderHistory(data.tracks);
       })
       .catch(function(){});
   }
