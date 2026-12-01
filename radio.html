@@ -270,7 +270,7 @@ gtag('config', 'G-KCGVT2RTK5');
   try { history = JSON.parse(localStorage.getItem('pp_recent') || '[]'); } catch(e) { history = []; }
   if (!Array.isArray(history)) history = [];
   function norm(s){ return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
-  function fmtTime(iso){ try { return new Date(iso).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); } catch(e) { return ""; } }
+  function fmtTime(iso){ if (!iso) return ""; var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
   function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function renderHistory(){
     if (!recentEl) return;
@@ -293,7 +293,7 @@ gtag('config', 'G-KCGVT2RTK5');
         var key = norm(ct.title) + "|" + norm(ct.artist || "");
         if (Array.isArray(data.history) && data.history.length) {
           history = data.history.slice(0, 20).map(function(h){
-            return { title: h.title || "", artist: h.artist || "", cover: h.artwork_url || FALLBACK, time: fmtTime(h.started_at || "") };
+            return { title: h.title || "", artist: h.artist || "", cover: h.artwork_url || FALLBACK, time: fmtTime(h.started_at || h.start_time || h.time || h.created_at || "") };
           });
           saveHistory(); renderHistory();
         } else if (key !== currentKey && currentKey !== null && titleEl) {
