@@ -72,6 +72,14 @@
   .playbtn:hover{background:var(--accent)}
   .playerstatus{color:var(--muted);font-size:.95rem;min-height:1.5em}
   .playerbox audio{display:none}
+  .card p,.prose p,.section-lede,ul.req li{text-align:justify}
+  .grid{align-items:stretch}
+  .grid .card{height:100%}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.grid.two{grid-template-columns:1fr}}
+  .logoband{background:#000;border:1px solid var(--border);border-radius:12px;padding:18px 22px;max-width:820px;margin:0 auto 26px}
+  .logoband img{width:100%;height:auto;display:block}
+
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.grid{grid-template-columns:1fr}}
@@ -108,7 +116,7 @@ gtag('config', 'G-KCGVT2RTK5');
 <body>
 <nav><div class="wrap">
   <a class="brand" href="index.html">Priority <span>Playlist</span></a>
-  <div class="navlinks"><a href="index.html">Home</a><a href="listen.html">Listen</a><a href="soundstage.html">SoundStage</a><a href="about.html" class="active">About</a><a href="contact.html">Contact</a></div>
+  <div class="navlinks"><a href="index.html">Home</a><a href="soundstage.html">SoundStage</a><a href="radio.html">Radio</a><a href="about.html" class="active">About</a><a href="contact.html">Contact</a></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -122,33 +130,20 @@ gtag('config', 'G-KCGVT2RTK5');
   <p>Priority Playlist is an internet radio station from <strong>RockLan One Marketing Agency</strong>, the Atlanta company behind RockLan One Magazine, RL1 Radio and the Priority Playlist SoundStage. The station launched on December 1, 2026, streaming worldwide with an AutoDJ rotation that runs around the clock.</p>
   <p>The station shares its name and its mission with the <strong>Priority Playlist SoundStage</strong>, the RockLan One live performance platform built to put independent artists in front of audiences, media and industry guests. Records that move through the RockLan One ecosystem have a radio home here.</p>
   <p>RockLan One builds brands, careers, movements and lasting legacies, not promotion alone. Its tagline says it plainly: <strong>The Foundation Of The New Industry.</strong></p>
-  <a class="btn" href="listen.html">Listen Live</a>
+  <a class="btn" href="radio.html">Listen Live</a>
   <a class="btn ghost" href="https://www.rocklanone.com">Visit RockLanOne.com</a>
 </div></section>
 
 <section><div class="wrap">
-  <h2>The RockLan One <span class="accent">Ecosystem</span></h2>
-  <p class="section-lede">Priority Playlist is one part of a connected platform built for independent artists.</p>
-  <div class="grid">
-    <div class="card"><p class="trackno">Magazine</p><h3>RockLan One Magazine</h3><p>The editorial home of the movement, covering the artists, records and stories shaping independent Hip-Hop and R&amp;B.</p></div>
-    <div class="card"><p class="trackno">Radio</p><h3>RL1 Radio</h3><p>The flagship RockLan One station, with programmed shows, tracked rotation and artist submissions through RL1Radio.com.</p><a class="btn ghost" href="https://rl1radio.com">Visit RL1Radio.com</a></div>
-    <div class="card"><p class="trackno">Live</p><h3>Priority Playlist SoundStage</h3><p>The live showcase platform this station is named for, putting independent artists on stage in Atlanta.</p><a class="btn ghost" href="soundstage.html">About The SoundStage</a></div>
+  <h2>The Priority Playlist <span class="accent">Ecosystem</span></h2>
+  <p class="section-lede">Priority Playlist is two connected platforms under RockLan One, one on stage and one on air. The SoundStage puts artists in front of live audiences, media and industry guests, and the Radio keeps their music moving around the clock. Together they give independent artists a stage and a station inside one ecosystem.</p>
+  <div class="grid two">
+    <div class="card"><p class="trackno">On Stage</p><h3>Priority Playlist SoundStage</h3><p>The live RockLan One artist showcase in Atlanta, Georgia. Registered artists perform full sets in front of audiences, media and industry guests, with DJ Solo as the official DJ. The next SoundStage is the Youth Edition, arriving in February 2027.</p><a class="btn ghost" href="soundstage.html">The SoundStage Page</a></div>
+    <div class="card"><p class="trackno">On Air</p><h3>Priority Playlist Radio</h3><p>The station itself, broadcasting independent Hip-Hop and R&amp;B from Atlanta around the clock. The AutoDJ rotation runs day and night, artists can submit records for rotation, and live programming is on the way.</p><a class="btn ghost" href="radio.html">The Radio Page</a></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2>Station <span class="accent">Facts</span></h2>
-  <div class="prose">
-    <ul class="req">
-      <li><strong>Launched:</strong> December 1, 2026</li>
-      <li><strong>Broadcasting from:</strong> Atlanta, Georgia, streaming worldwide</li>
-      <li><strong>Format:</strong> independent Hip-Hop and R&amp;B, new music discovery and artist showcases</li>
-      <li><strong>On air:</strong> AutoDJ rotation around the clock, with live programming to come</li>
-      <li><strong>Stream:</strong> MP3 at 128 kbps</li>
-      <li><strong>Run by:</strong> RockLan One Marketing Agency, "The Foundation Of The New Industry"</li>
-    </ul>
-  </div>
-</div></section>
+
 
 <footer>
   <div class="wrap">
