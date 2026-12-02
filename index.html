@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Priority Playlist | Live Showcases and Radio | Hip-Hop and R&B</title>
-<meta name="description" content="Priority Playlist is the RockLan One platform for independent Hip-Hop and R&B: live artist showcases on the Priority Playlist SoundStage and Priority Playlist Radio on air around the clock. Register to perform and listen live.">
+<meta name="description" content="Priority Playlist is the RockLan One platform for independent Hip-Hop and R&B, with live artist showcases on the SoundStage and radio on air around the clock.">
 <link rel="canonical" href="https://priorityplaylist.com/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Priority Playlist">
 <meta property="og:title" content="Priority Playlist | Live Showcases and Radio | Hip-Hop and R&B">
-<meta property="og:description" content="Priority Playlist is the RockLan One platform for independent Hip-Hop and R&B: live artist showcases on the Priority Playlist SoundStage and Priority Playlist Radio on air around the clock. Register to perform and listen live.">
+<meta property="og:description" content="Priority Playlist is the RockLan One platform for independent Hip-Hop and R&B, with live artist showcases on the SoundStage and radio on air around the clock.">
 <meta property="og:url" content="https://priorityplaylist.com/">
 <meta property="og:image" content="https://priorityplaylist.com/priority-playlist-og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Priority Playlist | Live Showcases and Radio | Hip-Hop and R&B">
-<meta name="twitter:description" content="Priority Playlist is the RockLan One platform for independent Hip-Hop and R&B: live artist showcases on the Priority Playlist SoundStage and Priority Playlist Radio on air around the clock. Register to perform and listen live.">
+<meta name="twitter:description" content="Priority Playlist is the RockLan One platform for independent Hip-Hop and R&B, with live artist showcases on the SoundStage and radio on air around the clock.">
 <meta name="twitter:image" content="https://priorityplaylist.com/priority-playlist-og-image.jpg">
 <script type="application/ld+json">
 {
@@ -284,7 +284,7 @@ gtag('config', 'G-KCGVT2RTK5');
     var html = "";
     tracks.slice(0, 10).forEach(function(t){
       var st = splitTitle(t.title);
-      html += '<div class="rrow"><img src="' + esc(t.artwork_url || FALLBACK) + '" alt="">'
+      html += '<div class="rrow"><img src="' + esc(t.artwork_url || FALLBACK) + '" alt="' + esc(t.title) + ' cover art">'
         + '<div><div class="rt">' + esc(st.title) + '</div><div class="ra">' + esc(st.artist) + '</div></div>'
         + '<div class="rtime">' + esc(fmtTime(t.start_time)) + '</div></div>';
     });
