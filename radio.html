@@ -12,11 +12,11 @@
 <meta property="og:title" content="Radio | Priority Playlist | Now Playing Live">
 <meta property="og:description" content="Priority Playlist Radio: listen live with the song cover on screen, see the current rotation, and submit your music for radio rotation on the RockLan One station.">
 <meta property="og:url" content="https://priorityplaylist.com/radio.html">
-<meta property="og:image" content="https://priorityplaylist.com/og-image.jpg">
+<meta property="og:image" content="https://priorityplaylist.com/priority-playlist-og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Radio | Priority Playlist | Now Playing Live">
 <meta name="twitter:description" content="Priority Playlist Radio: listen live with the song cover on screen, see the current rotation, and submit your music for radio rotation on the RockLan One station.">
-<meta name="twitter:image" content="https://priorityplaylist.com/og-image.jpg">
+<meta name="twitter:image" content="https://priorityplaylist.com/priority-playlist-og-image.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,7 +162,7 @@ gtag('config', 'G-KCGVT2RTK5');
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <img class="pagebanner" src="banner-radio.jpg" alt="Priority Playlist Radio banner: Powered by RL1 Radio">
+  <img class="pagebanner" src="priority-playlist-radio-banner.jpg" alt="Priority Playlist Radio banner: Powered by RL1 Radio">
   <p class="kicker">Priority Playlist Radio</p>
   <h1>Priority Playlist <span style="color:var(--accent)">Radio</span></h1>
   <p class="lede">The station, live. Press play on the Now Playing card and you are listening to Priority Playlist Radio, broadcasting around the clock.</p>
@@ -170,7 +170,7 @@ gtag('config', 'G-KCGVT2RTK5');
         <span class="livebadge">Live</span>
         <p class="pbrand" style="margin-top:16px">Priority Playlist Radio</p><p class="ppowered">Powered by RL1 Radio</p>
         <div class="npwrap">
-        <img class="npcover" id="pp-cover" src="radio-artwork.jpg" alt="Cover art for the song now playing on Priority Playlist">
+        <img class="npcover" id="pp-cover" src="priority-playlist-radio-artwork.jpg" alt="Cover art for the song now playing on Priority Playlist">
         <div class="npmeta">
           <p class="nplabel">Now Playing</p>
           <p class="nptitle" id="pp-title">Priority Playlist Radio</p>
@@ -263,7 +263,7 @@ gtag('config', 'G-KCGVT2RTK5');
   var titleEl = document.getElementById('pp-title');
   var artistEl = document.getElementById('pp-artist');
   var recentEl = document.getElementById('pp-recent');
-  var FALLBACK = "radio-artwork.jpg";
+  var FALLBACK = "priority-playlist-radio-artwork.jpg";
   function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function fmtTime(iso){ if (!iso) return ""; var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
   function splitTitle(full){
