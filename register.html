@@ -244,13 +244,13 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
       var ev = (data['Event Interest'] || '');
       var anchor = 'payment.html';
       if (ev.indexOf('Youth Edition') > -1) anchor = 'payment-february-youth.html';
-      else if (ev.indexOf('January 2027') > -1) anchor = 'payment-january-atlanta.html';
-      else if (ev.indexOf('February 2027') > -1) anchor = 'payment-february-atlanta.html';
+      else if (ev.indexOf('January 2027') > -1) anchor = 'payment-january-atlanta.html#sets';
+      else if (ev.indexOf('February 2027') > -1) anchor = 'payment-february-atlanta.html#sets';
       else if (ev.indexOf('Austin') > -1) anchor = 'payment-march-austin.html';
-      else if (ev.indexOf('March 2027') > -1) anchor = 'payment-march-atlanta.html';
+      else if (ev.indexOf('March 2027') > -1) anchor = 'payment-march-atlanta.html#sets';
       else if (ev.indexOf('New York') > -1) anchor = 'payment-april-new-york.html';
-      else if (ev.indexOf('April 2027') > -1) anchor = 'payment-april-atlanta.html';
-      else if (ev.indexOf('May 2027') > -1) anchor = 'payment-may-atlanta.html';
+      else if (ev.indexOf('April 2027') > -1) anchor = 'payment-april-atlanta.html#sets';
+      else if (ev.indexOf('May 2027') > -1) anchor = 'payment-may-atlanta.html#sets';
       else if (ev.indexOf('Houston') > -1) anchor = 'payment-june-houston.html';
       if (ev.indexOf('Youth Edition') > -1) {
         status.innerHTML = 'Thank you. Your performance intake has been received. The Youth Edition is a selected stage for artists ages 14 to 18, and our team reviews every submission. Selected artists are contacted directly.<br><br><a href="' + anchor + '" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Youth Edition Details</a>';
