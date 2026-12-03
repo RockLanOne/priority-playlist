@@ -20,4 +20,5 @@
   </url>
   <url><loc>https://priorityplaylist.com/artists.html</loc></url>
   <url><loc>https://priorityplaylist.com/register.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/payment.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>
