@@ -242,17 +242,17 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
     if (String(j.success) === 'true') {
       status.className = 'ok'; status.style.display = 'block';
       var ev = (data['Event Interest'] || '');
-      var anchor = '';
-      if (ev.indexOf('Youth Edition') > -1) anchor = '#february-youth';
-      else if (ev.indexOf('January 2027') > -1) anchor = '#january-atlanta';
-      else if (ev.indexOf('February 2027') > -1) anchor = '#february-atlanta';
-      else if (ev.indexOf('Austin') > -1) anchor = '#march-austin';
-      else if (ev.indexOf('March 2027') > -1) anchor = '#march-atlanta';
-      else if (ev.indexOf('New York') > -1) anchor = '#april-new-york';
-      else if (ev.indexOf('April 2027') > -1) anchor = '#april-atlanta';
-      else if (ev.indexOf('May 2027') > -1) anchor = '#may-atlanta';
-      else if (ev.indexOf('Houston') > -1) anchor = '#june-houston';
-      status.innerHTML = 'Thank you. Your performance intake has been received. To complete your registration and lock your performance slot, continue to payment for your event.<br><br><a href="payment.html' + anchor + '" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Complete Your Registration</a>';
+      var anchor = 'payment.html';
+      if (ev.indexOf('Youth Edition') > -1) anchor = 'payment-february-youth.html';
+      else if (ev.indexOf('January 2027') > -1) anchor = 'payment-january-atlanta.html';
+      else if (ev.indexOf('February 2027') > -1) anchor = 'payment-february-atlanta.html';
+      else if (ev.indexOf('Austin') > -1) anchor = 'payment-march-austin.html';
+      else if (ev.indexOf('March 2027') > -1) anchor = 'payment-march-atlanta.html';
+      else if (ev.indexOf('New York') > -1) anchor = 'payment-april-new-york.html';
+      else if (ev.indexOf('April 2027') > -1) anchor = 'payment-april-atlanta.html';
+      else if (ev.indexOf('May 2027') > -1) anchor = 'payment-may-atlanta.html';
+      else if (ev.indexOf('Houston') > -1) anchor = 'payment-june-houston.html';
+      status.innerHTML = 'Thank you. Your performance intake has been received. To complete your registration and lock your performance slot, continue to payment for your event.<br><br><a href="' + anchor + '" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Complete Your Registration</a>';
       form.reset();
       status.scrollIntoView({behavior: 'smooth', block: 'center'});
     } else { throw new Error('send failed'); }
