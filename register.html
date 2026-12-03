@@ -172,7 +172,7 @@ gtag('config', 'G-KCGVT2RTK5');
     <div class="rates">
       <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage, January 2027, Atlanta" required><span><b>January 2027, Atlanta</b><br>Priority Playlist SoundStage</span></label>
       <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage, February 2027, Atlanta"><span><b>February 2027, Atlanta</b><br>Priority Playlist SoundStage</span></label>
-      <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage Youth Edition, February 2027, Atlanta"><span><b>February 2027, Atlanta (Youth Edition)</b><br>Priority Playlist SoundStage</span></label>
+      <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage Youth Edition, February 2027, Atlanta"><span><b>February 20, 2027, Atlanta (Youth Edition)</b><br>Priority Playlist SoundStage, ages 14 to 18 only</span></label>
       <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage, March 2027, Atlanta"><span><b>March 2027, Atlanta</b><br>Priority Playlist SoundStage</span></label>
       <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage Austin (SXSW Edition), March 2027"><span><b>March 2027, Austin, Texas (SXSW Edition)</b><br>Priority Playlist SoundStage</span></label>
       <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage, April 2027, Atlanta"><span><b>April 2027, Atlanta</b><br>Priority Playlist SoundStage</span></label>
@@ -252,7 +252,11 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
       else if (ev.indexOf('April 2027') > -1) anchor = 'payment-april-atlanta.html';
       else if (ev.indexOf('May 2027') > -1) anchor = 'payment-may-atlanta.html';
       else if (ev.indexOf('Houston') > -1) anchor = 'payment-june-houston.html';
-      status.innerHTML = 'Thank you. Your performance intake has been received. To complete your registration and lock your performance slot, continue to payment for your event.<br><br><a href="' + anchor + '" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Complete Your Registration</a>';
+      if (ev.indexOf('Youth Edition') > -1) {
+        status.innerHTML = 'Thank you. Your performance intake has been received. The Youth Edition is a selected stage for artists ages 14 to 18, and our team reviews every submission. Selected artists are contacted directly.<br><br><a href="' + anchor + '" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Youth Edition Details</a>';
+      } else {
+        status.innerHTML = 'Thank you. Your performance intake has been received. To complete your registration and lock your performance slot, continue to payment for your event.<br><br><a href="' + anchor + '" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Complete Your Registration</a>';
+      }
       form.reset();
       status.scrollIntoView({behavior: 'smooth', block: 'center'});
     } else { throw new Error('send failed'); }
