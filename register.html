@@ -188,6 +188,7 @@ gtag('config', 'G-KCGVT2RTK5');
       <label class="rate"><input type="radio" name="Performance Set" value="3 Songs Set (9 Minutes Max)" required><span><b>3 Songs Set</b><br>9 Minutes Max</span></label>
       <label class="rate"><input type="radio" name="Performance Set" value="Headliner Set (12 Minutes Max)" required><span><b>Headliner Set</b><br>12 Minutes Max</span></label>
     </div>
+    <p class="fnote" id="youthSetNote" style="display:none">The Youth Edition is a selected stage for artists ages 14 to 18, so no performance set selection is needed for that event.</p>
     <div class="fgrid" style="margin-top:16px">
       <div class="field"><label for="f-link">Link To Your Music (For Review)</label><input type="text" id="f-link" name="Music Link" placeholder="https://"></div>
       <div class="field"><label for="f-web">Website</label><input type="text" id="f-web" name="Website" placeholder="https://"></div>
@@ -223,6 +224,17 @@ gtag('js', new Date());
 gtag('config', 'G-KCGVT2RTK5');
 </script>
 <script>
+document.querySelectorAll('input[name="Event Interest"]').forEach(function (radio) {
+  radio.addEventListener('change', function () {
+    var checked = document.querySelector('input[name="Event Interest"]:checked');
+    var isYouth = checked && checked.value.indexOf('Youth Edition') > -1;
+    document.querySelectorAll('input[name="Performance Set"]').forEach(function (s) {
+      if (isYouth) { s.removeAttribute('required'); } else { s.setAttribute('required', ''); }
+    });
+    var note = document.getElementById('youthSetNote');
+    if (note) note.style.display = isYouth ? 'block' : 'none';
+  });
+});
 document.getElementById('intakeForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var form = e.target;
