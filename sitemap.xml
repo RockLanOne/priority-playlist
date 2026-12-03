@@ -21,6 +21,15 @@
   <url><loc>https://priorityplaylist.com/artists.html</loc></url>
   <url><loc>https://priorityplaylist.com/register.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://priorityplaylist.com/payment.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/january-atlanta.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/february-atlanta.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/february-youth.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/march-atlanta.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/march-austin.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/april-atlanta.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/april-new-york.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/may-atlanta.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://priorityplaylist.com/june-houston.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://priorityplaylist.com/payment-january-atlanta.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://priorityplaylist.com/payment-february-atlanta.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://priorityplaylist.com/payment-february-youth.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>

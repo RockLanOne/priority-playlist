@@ -181,6 +181,13 @@ gtag('config', 'G-KCGVT2RTK5');
       <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage, June 2027, Houston, Texas"><span><b>June 2027, Houston, Texas</b><br>Priority Playlist SoundStage</span></label>
       <label class="rate"><input type="radio" name="Event Interest" value="Not Sure Yet"><span><b>Not Sure Yet</b><br>Our team will help you pick the right date.</span></label>
     </div>
+    <label style="display:block;margin:16px 0 8px">Select Your Performance Set <span class="req">*</span></label>
+    <div class="rates">
+      <label class="rate"><input type="radio" name="Performance Set" value="1 Song Set (4 Minutes Max)" required><span><b>1 Song Set</b><br>4 Minutes Max</span></label>
+      <label class="rate"><input type="radio" name="Performance Set" value="2 Songs Set (7 Minutes Max)" required><span><b>2 Songs Set</b><br>7 Minutes Max</span></label>
+      <label class="rate"><input type="radio" name="Performance Set" value="3 Songs Set (9 Minutes Max)" required><span><b>3 Songs Set</b><br>9 Minutes Max</span></label>
+      <label class="rate"><input type="radio" name="Performance Set" value="Headliner Set (12 Minutes Max)" required><span><b>Headliner Set</b><br>12 Minutes Max</span></label>
+    </div>
     <div class="fgrid" style="margin-top:16px">
       <div class="field"><label for="f-link">Link To Your Music (For Review)</label><input type="text" id="f-link" name="Music Link" placeholder="https://"></div>
       <div class="field"><label for="f-web">Website</label><input type="text" id="f-web" name="Website" placeholder="https://"></div>
@@ -242,20 +249,10 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
     if (String(j.success) === 'true') {
       status.className = 'ok'; status.style.display = 'block';
       var ev = (data['Event Interest'] || '');
-      var anchor = 'payment.html';
-      if (ev.indexOf('Youth Edition') > -1) anchor = 'payment-february-youth.html';
-      else if (ev.indexOf('January 2027') > -1) anchor = 'payment-january-atlanta.html#sets';
-      else if (ev.indexOf('February 2027') > -1) anchor = 'payment-february-atlanta.html#sets';
-      else if (ev.indexOf('Austin') > -1) anchor = 'payment-march-austin.html';
-      else if (ev.indexOf('March 2027') > -1) anchor = 'payment-march-atlanta.html#sets';
-      else if (ev.indexOf('New York') > -1) anchor = 'payment-april-new-york.html';
-      else if (ev.indexOf('April 2027') > -1) anchor = 'payment-april-atlanta.html#sets';
-      else if (ev.indexOf('May 2027') > -1) anchor = 'payment-may-atlanta.html#sets';
-      else if (ev.indexOf('Houston') > -1) anchor = 'payment-june-houston.html';
       if (ev.indexOf('Youth Edition') > -1) {
-        status.innerHTML = 'Thank you. Your performance intake has been received. The Youth Edition is a selected stage for artists ages 14 to 18, and our team reviews every submission. Selected artists are contacted directly.<br><br><a href="' + anchor + '" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Youth Edition Details</a>';
+        status.innerHTML = 'Thank you. Your performance intake has been received. The Youth Edition is a selected stage for artists ages 14 to 18, and our team reviews every submission. Selected artists are contacted directly.<br><br><a href="february-youth.html" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Youth Edition Details</a>';
       } else {
-        status.innerHTML = 'Thank you. Your performance intake has been received. To complete your registration and lock your performance slot, continue to payment for your event.<br><br><a href="' + anchor + '" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Complete Your Registration</a>';
+        status.innerHTML = 'Thank you. Your performance intake has been received. Our team will email your payment page to complete your registration.';
       }
       form.reset();
       status.scrollIntoView({behavior: 'smooth', block: 'center'});
