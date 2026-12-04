@@ -150,6 +150,18 @@
   footer{margin-top:64px;border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:.95rem}
   footer a{color:var(--accent2);text-decoration:none}
   .tagline{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+
+#pp-mini{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(8,8,10,.97);border-top:2px solid #c8102e;display:flex;align-items:center;gap:12px;padding:10px 16px}
+#pp-mini-cover{width:46px;height:46px;border-radius:6px;object-fit:cover;background:#1a1a1e;flex:none}
+#pp-mini-play{width:46px;height:46px;border-radius:50%;border:none;background:#c8102e;color:#fff;font-size:17px;line-height:1;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+#pp-mini-play:hover{background:#a50d26}
+#pp-mini-meta{min-width:0;flex:1}
+#pp-mini-station{margin:0;font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#d8cfc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pp-mini-station .live{display:inline-block;background:#c8102e;color:#fff;border-radius:3px;padding:1px 6px;margin-right:7px;letter-spacing:.14em}
+#pp-mini-track{margin:1px 0 0;font-size:.92rem;color:#f5f0ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pp-mini-track .artist{color:#b8aa9e}
+@media(max-width:560px){#pp-mini{padding:9px 12px;gap:10px}#pp-mini-track{font-size:.86rem}}
+body{padding-bottom:74px}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <!-- Google tag (gtag.js) -->
@@ -248,6 +260,67 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
     btn.disabled = false; btn.textContent = 'Submit Your Music';
   });
 });
+</script>
+<div id="pp-mini" role="region" aria-label="Priority Playlist Radio player">
+  <button id="pp-mini-play" aria-label="Play Priority Playlist Radio live stream">&#9654;</button>
+  <img id="pp-mini-cover" src="priority-playlist-radio-artwork.jpg" alt="Cover art for the song now playing on Priority Playlist Radio">
+  <div id="pp-mini-meta">
+    <p id="pp-mini-station"><span class="live">Live</span>Priority Playlist Radio &middot; Powered by RL1 Radio</p>
+    <p id="pp-mini-track">Press play to listen live</p>
+  </div>
+  <audio id="pp-mini-audio" preload="none"></audio>
+</div>
+<script>
+(function(){
+  var streamUrl = "https://s2.radio.co/sb1dbca814/listen";
+  var audio = document.getElementById('pp-audio') || document.getElementById('pp-mini-audio');
+  var btn = document.getElementById('pp-mini-play');
+  var trackEl = document.getElementById('pp-mini-track');
+  var coverEl = document.getElementById('pp-mini-cover');
+  if (!audio || !btn) return;
+  function setUi(){
+    var isPlaying = !audio.paused && !audio.ended;
+    btn.innerHTML = isPlaying ? '&#10073;&#10073;' : '&#9654;';
+    btn.setAttribute('aria-label', isPlaying ? 'Stop Priority Playlist Radio live stream' : 'Play Priority Playlist Radio live stream');
+  }
+  btn.addEventListener('click', function(){
+    if (audio.paused || audio.ended) {
+      if (!audio.getAttribute('src')) { audio.src = streamUrl; }
+      audio.load();
+      var p = audio.play();
+      if (p && p.catch) { p.catch(function(){ trackEl.textContent = 'The stream could not start. Try again in a moment.'; setUi(); }); }
+    } else {
+      audio.pause();
+      setTimeout(function(){
+        if (audio.paused) { audio.removeAttribute('src'); audio.load(); }
+        setUi();
+      }, 250);
+    }
+    setUi();
+  });
+  ['playing','pause','ended','error'].forEach(function(ev){ audio.addEventListener(ev, setUi); });
+  setUi();
+  var NP_URL = "https://public.radio.co/stations/sb1dbca814/status";
+  function poll(){
+    fetch(NP_URL, {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var ct = data && data.current_track;
+        if (!ct || !ct.title) return;
+        var full = ct.title, title = full, artist = ct.artist || "";
+        if (!artist && full.indexOf(" - ") > 0) { var parts = full.split(" - "); artist = parts.shift(); title = parts.join(" - "); }
+        trackEl.innerHTML = "";
+        var t = document.createElement('span'); t.textContent = title;
+        trackEl.appendChild(t);
+        if (artist) { var a = document.createElement('span'); a.className = 'artist'; a.textContent = ' \u00b7 ' + artist; trackEl.appendChild(a); }
+        var art = ct.artwork_url || ct.artwork_url_large;
+        if (art) coverEl.setAttribute('src', art);
+      })
+      .catch(function(){});
+  }
+  poll();
+  setInterval(poll, 20000);
+})();
 </script>
 </body>
 </html>
