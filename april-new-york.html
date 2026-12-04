@@ -175,11 +175,6 @@ gtag('config', 'G-KCGVT2RTK5');
   <section class="evsec"><h2>About This Show</h2>
     <p class="paynote">Priority Playlist SoundStage is the live showcase arm of Priority Playlist, curated by Greg "Rock" Glaze, with DJ Solo as the official DJ and WizKidMont as the official host. This page is the home of the April 2027, New York show: its details and its performance intake form live here. Exact date and venue details post on this page as they lock in.</p>
   </section></div>
-  <section class="evsec"><h2>Set Options</h2>
-    <p class="paynote">Priority Playlist SoundStage, April 2027, New York</p>
-    <p class="paynote">Set options and pricing for this event will be announced soon. Register now and our team will follow up with this event's payment details as soon as they open.</p>
-    <p style="margin-top:14px"><a class="paybtn" href="#register">Pre-Register Now</a></p>
-  </section>
   <section class="evsec" id="register"><h2>Pre-Register Now For This Show</h2>
     <p class="paynote">This form is for the April 2027, New York show only. Every field with a * is required.</p>
   <form id="intakeForm" novalidate>
@@ -207,12 +202,9 @@ gtag('config', 'G-KCGVT2RTK5');
     <div class="rates">
       <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage New York, April 2027" required><span><b>April 2027, New York</b><br>Priority Playlist SoundStage</span></label>
     </div>
-    <label style="display:block;margin:16px 0 8px">Select Your Performance Set <span class="req">*</span></label>
+    <label style="display:block;margin:16px 0 8px">Confirm Your Pre-Registration <span class="req">*</span></label>
     <div class="rates">
-      <label class="rate"><input type="radio" name="Performance Set" value="Starter – 1 Song Set (4 Minutes Max)" required><span><b>Starter – 1 Song Set</b><br>4 Minutes Max</span></label>
-      <label class="rate"><input type="radio" name="Performance Set" value="Standard – 2 Songs Set (7 Minutes Max)" required><span><b>Standard – 2 Songs Set</b><br>7 Minutes Max</span></label>
-      <label class="rate"><input type="radio" name="Performance Set" value="Featured – 3 Songs Set (9 Minutes Max)" required><span><b>Featured – 3 Songs Set</b><br>9 Minutes Max</span></label>
-      <label class="rate"><input type="radio" name="Performance Set" value="Headliner – Headliner Set (12 Minutes Max)" required><span><b>Headliner – Headliner Set</b><br>12 Minutes Max</span></label>
+      <label class="rate"><input type="radio" name="Pre-Registration" value="Pre-Registration Confirmed" required><span><b>Pre-Registration</b><br>I understand this is a pre-registration, and I will be sent the full registration completion information once it is available.</span></label>
     </div>
     <p class="sect">Anything Else</p>
     <div class="fgrid">
@@ -265,7 +257,7 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   }).then(function (r) { return r.json(); }).then(function (j) {
     if (String(j.success) === 'true') {
       status.className = 'ok'; status.style.display = 'block';
-      status.innerHTML = 'Thank you. Your performance intake has been received. Set options and pricing for this event will be announced soon, and our team will email your payment page as soon as registration opens.';
+      status.innerHTML = 'Thank you. Your pre-registration has been received. Our team will email your full registration completion information once it is available.';
       form.reset();
       status.scrollIntoView({behavior: 'smooth', block: 'center'});
     } else { throw new Error('send failed'); }

@@ -184,12 +184,20 @@ gtag('config', 'G-KCGVT2RTK5');
       <label class="rate"><input type="radio" name="Event Interest" value="Priority Playlist SoundStage, June 2027, Houston, Texas"><span><b>June 2027, Houston, Texas</b><br>Priority Playlist SoundStage</span></label>
       <label class="rate"><input type="radio" name="Event Interest" value="Not Sure Yet"><span><b>Not Sure Yet</b><br>Our team will help you pick the right date.</span></label>
     </div>
+    <div id="setBlock">
     <label style="display:block;margin:16px 0 8px">Select Your Performance Set <span class="req">*</span></label>
     <div class="rates">
       <label class="rate"><input type="radio" name="Performance Set" value="Starter – 1 Song Set (4 Minutes Max)" required><span><b>Starter – 1 Song Set</b><br>4 Minutes Max</span></label>
       <label class="rate"><input type="radio" name="Performance Set" value="Standard – 2 Songs Set (7 Minutes Max)" required><span><b>Standard – 2 Songs Set</b><br>7 Minutes Max</span></label>
       <label class="rate"><input type="radio" name="Performance Set" value="Featured – 3 Songs Set (9 Minutes Max)" required><span><b>Featured – 3 Songs Set</b><br>9 Minutes Max</span></label>
       <label class="rate"><input type="radio" name="Performance Set" value="Headliner – Headliner Set (12 Minutes Max)" required><span><b>Headliner – Headliner Set</b><br>12 Minutes Max</span></label>
+    </div>
+    </div>
+    <div id="preRegBlock" style="display:none">
+    <label style="display:block;margin:16px 0 8px">Confirm Your Pre-Registration <span class="req">*</span></label>
+    <div class="rates">
+      <label class="rate"><input type="radio" name="Pre-Registration" value="Pre-Registration Confirmed"><span><b>Pre-Registration</b><br>I understand this is a pre-registration, and I will be sent the full registration completion information once it is available.</span></label>
+    </div>
     </div>
     <p class="fnote" id="youthSetNote" style="display:none">The Youth Edition is a selected stage for artists ages 14 to 18, so no performance set selection is needed for that event.</p>
     <p class="sect">Anything Else</p>
@@ -223,12 +231,22 @@ gtag('js', new Date());
 gtag('config', 'G-KCGVT2RTK5');
 </script>
 <script>
+var PREREG_EVENTS = ['March 2027, Atlanta', 'Austin (SXSW Edition)', 'New York', 'May 2027, Atlanta', 'June 2027, Houston'];
 document.querySelectorAll('input[name="Event Interest"]').forEach(function (radio) {
   radio.addEventListener('change', function () {
     var checked = document.querySelector('input[name="Event Interest"]:checked');
-    var isYouth = checked && checked.value.indexOf('Youth Edition') > -1;
+    var val = checked ? checked.value : '';
+    var isYouth = val.indexOf('Youth Edition') > -1;
+    var isPreReg = PREREG_EVENTS.some(function (p) { return val.indexOf(p) > -1; });
+    var setBlock = document.getElementById('setBlock');
+    var preRegBlock = document.getElementById('preRegBlock');
+    if (setBlock) setBlock.style.display = isPreReg ? 'none' : 'block';
+    if (preRegBlock) preRegBlock.style.display = isPreReg ? 'block' : 'none';
     document.querySelectorAll('input[name="Performance Set"]').forEach(function (s) {
-      if (isYouth) { s.removeAttribute('required'); } else { s.setAttribute('required', ''); }
+      if (isYouth || isPreReg) { s.removeAttribute('required'); } else { s.setAttribute('required', ''); }
+    });
+    document.querySelectorAll('input[name="Pre-Registration"]').forEach(function (s) {
+      if (isPreReg) { s.setAttribute('required', ''); } else { s.removeAttribute('required'); }
     });
     var note = document.getElementById('youthSetNote');
     if (note) note.style.display = isYouth ? 'block' : 'none';
