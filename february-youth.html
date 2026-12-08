@@ -250,6 +250,7 @@ gtag('config', 'G-KCGVT2RTK5');
       <div class="field full"><label for="f-notes">Anything Else We Should Know?</label><textarea id="f-notes" name="Notes" rows="4" style="width:100%;background:#0d0d0f;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:11px 12px;font:inherit"></textarea></div>
     </div>
     <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM" style="margin:16px 0"></div>
     <button class="fbtn" type="submit" id="submitBtn">Submit Performance Intake</button>
     <div id="formStatus" role="status"></div>
     <p class="fnote">Submitting this form starts your registration. Our team reviews every artist and follows up by email with the next steps.</p>
@@ -385,4 +386,5 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   setInterval(poll, 20000);
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body></html>
