@@ -309,7 +309,7 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   var data = {};
   new FormData(form).forEach(function (v, k) { if (k === '_honey') return; if (data[k] !== undefined) { data[k] = data[k] + ', ' + v; } else { data[k] = v; } });
   if (form.querySelector('[name="_honey"]').value) { return; }
-  data['_subject'] = 'Form Submission - Priority Playlist Performance Intake';
+  data['_subject'] = 'Form Submission - Priority Playlist Youth Edition';
   data['_template'] = 'table';
   btn.disabled = true; btn.textContent = 'Submitting...';
   status.className = ''; status.style.display = 'none';
