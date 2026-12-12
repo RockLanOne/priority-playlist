@@ -230,7 +230,7 @@ gtag('config', 'G-KCGVT2RTK5');
       <div class="field"><label for="f-phone">Phone Number <span class="req">*</span></label><input type="tel" id="f-phone" name="Phone" required></div>
       <div class="field"><label for="f-loc">Location (City / State) <span class="req">*</span></label><input type="text" id="f-loc" name="Location" required></div>
       <div class="field"><label for="f-school">High School <span class="req">*</span></label><input type="text" id="f-school" name="High School" required></div>
-      <div class="field"><label for="f-age">Age <span class="req">*</span></label><input type="number" id="f-age" name="Age" required></div>
+      <div class="field"><label for="f-age">Age (14 to 18) <span class="req">*</span></label><input type="number" id="f-age" name="Age" min="14" max="18" required></div>
     </div>
     <label style="display:block;margin:16px 0 8px">Are You <span class="req">*</span></label>
     <div class="rates">
@@ -255,15 +255,10 @@ gtag('config', 'G-KCGVT2RTK5');
       <label class="rate"><input type="radio" name="Music Genre" value="Alternative"><span><b>Alternative</b></span></label>
     </div>
     <div class="fgrid" style="margin-top:16px">
-      <div class="field"><label for="f-link">Link To Your Music (For Review)</label><input type="text" id="f-link" name="Music Link" placeholder="https://"></div>
-      <div class="field"><label for="f-hear">How Did You Hear About The Priority Playlist? <span class="req">*</span></label><input type="text" id="f-hear" name="How Did You Hear About The Priority Playlist" required></div>
+      <div class="field full"><label for="f-link">Link To Your Music (For Review)</label><input type="text" id="f-link" name="Music Link" placeholder="https://"></div>
     </div>
-    <label style="display:block;margin:16px 0 8px">What Are You Mainly Interested In? <span class="req">*</span></label>
-    <div class="rates">
-      <label class="rate"><input type="radio" name="Main Interest" value="Performing" required><span><b>Performing</b></span></label>
-      <label class="rate"><input type="radio" name="Main Interest" value="Producer"><span><b>Producer</b></span></label>
-      <label class="rate"><input type="radio" name="Main Interest" value="Business"><span><b>Business</b></span></label>
-      <label class="rate"><input type="radio" name="Main Interest" value="Being A Part Of The Team"><span><b>Being A Part Of The Team</b></span></label>
+    <div class="fgrid" style="margin-top:16px">
+      <div class="field full"><label for="f-hear">How Did You Hear About The Priority Playlist? <span class="req">*</span></label><input type="text" id="f-hear" name="How Did You Hear About The Priority Playlist" required></div>
     </div>
     <p class="sect">Performance Details</p>
     <label style="display:block;margin-bottom:8px">Event You Are Registering For <span class="req">*</span></label>
