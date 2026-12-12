@@ -222,11 +222,29 @@ gtag('config', 'G-KCGVT2RTK5');
   <form id="intakeForm" novalidate>
     <p class="sect">Artist Information</p>
     <div class="fgrid">
+      <div class="field"><label for="f-name">Name <span class="req">*</span></label><input type="text" id="f-name" name="Name" required></div>
       <div class="field"><label for="f-artist">Artist Name <span class="req">*</span></label><input type="text" id="f-artist" name="Artist Name" required></div>
       <div class="field"><label for="f-ig">Instagram <span class="req">*</span></label><input type="text" id="f-ig" name="Instagram" placeholder="@handle" required></div>
-      <div class="field"><label for="f-email">Email <span class="req">*</span></label><input type="email" id="f-email" name="Email" required></div>
-      <div class="field"><label for="f-phone">Phone <span class="req">*</span></label><input type="tel" id="f-phone" name="Phone" required></div>
+      <div class="field"><label for="f-email">Email Address <span class="req">*</span></label><input type="email" id="f-email" name="Email" required></div>
+      <div class="field"><label for="f-phone">Phone Number <span class="req">*</span></label><input type="tel" id="f-phone" name="Phone" required></div>
       <div class="field"><label for="f-loc">Location (City / State) <span class="req">*</span></label><input type="text" id="f-loc" name="Location" required></div>
+      <div class="field"><label for="f-school">High School <span class="req">*</span></label><input type="text" id="f-school" name="High School" required></div>
+      <div class="field"><label for="f-age">Age <span class="req">*</span></label><input type="number" id="f-age" name="Age" required></div>
+    </div>
+    <label style="display:block;margin:16px 0 8px">Are You <span class="req">*</span></label>
+    <div class="rates">
+      <label class="rate"><input type="radio" name="Are You" value="Artist" required><span><b>Artist</b></span></label>
+      <label class="rate"><input type="radio" name="Are You" value="Producer"><span><b>Producer</b></span></label>
+      <label class="rate"><input type="radio" name="Are You" value="Music Business"><span><b>Music Business</b></span></label>
+      <label class="rate"><input type="radio" name="Are You" value="A&amp;R"><span><b>A&amp;R</b></span></label>
+      <label class="rate"><input type="radio" name="Are You" value="Team Member"><span><b>Team Member</b></span></label>
+    </div>
+    <label style="display:block;margin:16px 0 8px">Grade Level <span class="req">*</span></label>
+    <div class="rates">
+      <label class="rate"><input type="radio" name="Grade Level" value="Freshman" required><span><b>Freshman</b></span></label>
+      <label class="rate"><input type="radio" name="Grade Level" value="Sophomore"><span><b>Sophomore</b></span></label>
+      <label class="rate"><input type="radio" name="Grade Level" value="Junior"><span><b>Junior</b></span></label>
+      <label class="rate"><input type="radio" name="Grade Level" value="Senior"><span><b>Senior</b></span></label>
     </div>
     <label style="display:block;margin:16px 0 8px">Music Genre <span class="req">*</span></label>
     <div class="rates">
@@ -237,7 +255,14 @@ gtag('config', 'G-KCGVT2RTK5');
     </div>
     <div class="fgrid" style="margin-top:16px">
       <div class="field"><label for="f-link">Link To Your Music (For Review)</label><input type="text" id="f-link" name="Music Link" placeholder="https://"></div>
-      <div class="field"><label for="f-web">Website</label><input type="text" id="f-web" name="Website" placeholder="https://"></div>
+      <div class="field"><label for="f-hear">How Did You Hear About The Priority Playlist? <span class="req">*</span></label><input type="text" id="f-hear" name="How Did You Hear About The Priority Playlist" required></div>
+    </div>
+    <label style="display:block;margin:16px 0 8px">What Are You Mainly Interested In? <span class="req">*</span></label>
+    <div class="rates">
+      <label class="rate"><input type="radio" name="Main Interest" value="Performing" required><span><b>Performing</b></span></label>
+      <label class="rate"><input type="radio" name="Main Interest" value="Producer"><span><b>Producer</b></span></label>
+      <label class="rate"><input type="radio" name="Main Interest" value="Business"><span><b>Business</b></span></label>
+      <label class="rate"><input type="radio" name="Main Interest" value="Being A Part Of The Team"><span><b>Being A Part Of The Team</b></span></label>
     </div>
     <p class="sect">Performance Details</p>
     <label style="display:block;margin-bottom:8px">Event You Are Registering For <span class="req">*</span></label>
@@ -246,14 +271,13 @@ gtag('config', 'G-KCGVT2RTK5');
     </div>
     <p class="sect">Anything Else</p>
     <div class="fgrid">
-      <div class="field full"><label for="f-hear">How Did You Hear About Priority Playlist? <span class="req">*</span></label><input type="text" id="f-hear" name="How Did You Hear About Priority Playlist" required></div>
       <div class="field full"><label for="f-notes">Anything Else We Should Know?</label><textarea id="f-notes" name="Notes" rows="4" style="width:100%;background:#0d0d0f;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:11px 12px;font:inherit"></textarea></div>
     </div>
     <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM" style="margin:16px 0"></div>
     <button class="fbtn" type="submit" id="submitBtn">Submit Performance Intake</button>
     <div id="formStatus" role="status"></div>
-    <p class="fnote">Submitting this form starts your registration. Our team reviews every artist and follows up by email with the next steps.</p>
+    <p class="fnote">Submitting this form starts your registration. Our team reviews every submission and follows up by email with the next steps.</p>
   </form>
   </section>
   <section class="evsec"><h2>Good To Know</h2>
